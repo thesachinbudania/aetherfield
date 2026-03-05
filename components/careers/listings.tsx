@@ -1,6 +1,7 @@
 'use client';
 import { motion } from "motion/react";
 import { Button } from "../ui/button";
+import { useRouter } from "next/navigation";
 
 interface JobListingProps {
     title: string;
@@ -12,6 +13,7 @@ interface JobListingProps {
 }
 
 function JobListing({ title, type, location, description, buttonText = "View role", transparent = false }: JobListingProps) {
+    const router = useRouter();
     return (
         <div
             className={`flex flex-col tablet:flex-row gap-6 p-6 tablet:p-10 w-full max-w-205 justify-between rounded-2xl ${transparent ? 'bg-transparent border border-dashed border-paragraph-1' : 'bg-white'}`}
@@ -26,7 +28,7 @@ function JobListing({ title, type, location, description, buttonText = "View rol
                 </p>
             </div>
             <div>
-                <Button variant={'secondary'} onClick={() => window.location.href = "/job-listing"}>{buttonText}</Button>
+                <Button variant={'secondary'} onClick={() => router.push("/job-listing")}>{buttonText}</Button>
             </div>
         </div>
     )

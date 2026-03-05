@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link";
 
 interface JournalItemProps {
     cover: string;
@@ -10,7 +11,7 @@ interface JournalItemProps {
 
 export function JournalItem({ cover, title, category, time, description }: JournalItemProps) {
     return (
-        <a href="/article/how-to-build-a-climate-ready-data-stack" className="group">
+        <Link href="/article/how-to-build-a-climate-ready-data-stack" className="group">
             <figure className="relative h-[194px] tablet:h-[442px] desktop:h-89 w-full">
                 <Image src={cover} alt="article cover" fill className="object-cover" />
             </figure>
@@ -25,6 +26,6 @@ export function JournalItem({ cover, title, category, time, description }: Journ
                 </div>
                 <p className="paragraph-2 group-hover:opacity-65 transition-opacity duration-300">{description}</p>
             </div>
-        </a>
+        </Link>
     )
 }

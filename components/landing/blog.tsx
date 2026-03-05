@@ -3,6 +3,7 @@ import Image from "next/image"
 import { Separator } from "@/components/ui/separator";
 import { Button } from "../ui/button";
 import { motion } from "motion/react";
+import { useRouter } from "next/navigation";
 
 function MetaData({ category, time }: { category: string; time: string }) {
     return (
@@ -84,6 +85,7 @@ export const articles = [
 ]
 
 export function BlogSection() {
+    const router = useRouter();
     return (
         <motion.section
             initial={{ y: 150, opacity: 0 }}
@@ -102,7 +104,7 @@ export function BlogSection() {
                 ))}
                 <div className="w-full flex justify-center">
                     <Button
-                        onClick={() => window.location.href = "/journal"}
+                        onClick={() => router.push("/journal")}
                         variant='secondary'
                         className="mt-6 w-full tablet:w-auto"
                     >View all articles</Button>

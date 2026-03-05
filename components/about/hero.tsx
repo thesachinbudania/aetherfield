@@ -3,8 +3,10 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import { Square } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export function Hero() {
+    const router = useRouter();
     return (
         <main className="flex flex-col desktop:flex-row items-center gap-8 tablet:gap-20 desktop:gap-16">
             <motion.div
@@ -25,7 +27,7 @@ export function Hero() {
                 <p className="mt-4 header-4">Climate action starts with better information. We help organizations turn complex data into measurable, meaningful change.</p>
                 <Button
                     className="mt-8 tablet:mt-14 w-full tablet:w-auto"
-                    onClick={() => window.location.href = "/"}
+                    onClick={() => router.push("/")}
                 >
                     <Square strokeWidth={20} style={{ height: 4, width: 4 }} />
                     Meet the team

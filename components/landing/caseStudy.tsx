@@ -3,8 +3,10 @@ import Image from "next/image"
 import { Button } from "../ui/button"
 import { motion } from 'motion/react';
 import caseStudyImage from '@/public/case-study.png';
+import { useRouter } from "next/navigation";
 
 export function CaseStudy() {
+    const router = useRouter();
     return (
         <section className="desktop:py-30 tablet:py-20 py-10 px-5 desktop:px-37.5">
             <motion.div
@@ -20,7 +22,7 @@ export function CaseStudy() {
                     <Button
                         variant="secondary"
                         className="mt-8 w-full tablet:w-auto"
-                        onClick={() => window.location.href = "/"}>Read case study</Button>
+                        onClick={() => router.push("/")}>Read case study</Button>
                 </div>
             </motion.div>
         </section>

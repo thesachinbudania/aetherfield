@@ -4,10 +4,12 @@ import { Square } from "lucide-react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import heroImage from '@/public/hero-image.png';
+import { useRouter } from "next/navigation";
 
 
 
 export function Hero() {
+    const router = useRouter();
     return (
         <main className="flex flex-col items-center">
             <section className="px-5 -mt-16 pt-27 pb-38 tablet:pb-48 desktop:pb-90 bg-linear-(--background-3) w-full">
@@ -21,7 +23,7 @@ export function Hero() {
                     <h1 className="header-2 text-center">built for business</h1>
                     <p className="text-center mt-4 paragraph-2">Track impact, reduce emissions, and accelerate progress-with clarity and confidence.</p>
                     <div className="flex flex-col tablet:flex-row mt-6 tablet:mt-8 gap-3 tablet:gap-4 justify-center items-center">
-                        <Button onClick={() => window.location.href = "/"}>
+                        <Button onClick={() => router.push("/")}>
                             <Square strokeWidth={20} style={{ height: 4, width: 4 }} />
                             Request a demo
                         </Button>

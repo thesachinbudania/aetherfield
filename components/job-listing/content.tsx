@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Container, Paragraph, BulletList } from "../article";
 import { Separator } from "../ui/separator";
 import { Square } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const jobData = {
     companyDescription: {
@@ -46,14 +47,15 @@ const jobData = {
 };
 
 export function Content() {
+    const router = useRouter();
     return (
         <main className="bg-linear-(--background-3) w-full pt-31 tablet:pt-36 -mt-16 pb-30 flex flex-col items-center justify-center gap-6 tablet:gap-10">
-            <motion.a
+            <motion.button
                 initial={{ y: 80, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0, 0, 0, 1] }}
                 viewport={{ once: true }}
-                href="/careers" className="paragraph-2 hover:opacity-65 transition-opacity duration-300">← Back to Careers</motion.a>
+                onClick={() => router.push("/careers")} className="paragraph-2 hover:opacity-65 transition-opacity duration-300">← Back to Careers</motion.button>
             <motion.div
                 initial={{ y: 80, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
@@ -69,7 +71,7 @@ export function Content() {
                         <p className="paragraph-2">Help build the intelligence layer for climate action. You'll turn complex sustainability data into clear, actionable insights for enterprise teams.</p>
                     </div>
                     <div>
-                        <Button onClick={() => window.location.href = "/"} variant={'secondary'}>Apply now</Button>
+                        <Button onClick={() => router.push("/")} variant={'secondary'}>Apply now</Button>
                     </div>
                 </div>
                 <Separator className="my-8 tablet:my-12" />
@@ -82,7 +84,7 @@ export function Content() {
                 <Separator className="my-12" />
                 <div className="flex flex-col items-center gap-6">
                     <h3 className="header-4 text-center">Ready to help build the <br />future of climate intelligence?</h3>
-                    <Button onClick={() => window.location.href = "/"}>
+                    <Button onClick={() => router.push("/")}>
                         <Square strokeWidth={20} style={{ height: 4, width: 4 }} />
                         Apply now
                     </Button>

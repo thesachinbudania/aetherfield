@@ -4,6 +4,7 @@ import { Separator } from '@/components/ui/separator';
 import Image from 'next/image';
 import { Button } from '../ui/button';
 import { Square } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 const features = [
     {
@@ -44,6 +45,7 @@ function ListItem({ title, number, description }: ListItemProps) {
 }
 
 export function Features() {
+    const router = useRouter();
     return (
         <section className="px-5 py-10 tablet:py-20 desktop:py-30" id="explore">
             <motion.h2
@@ -77,7 +79,7 @@ export function Features() {
                         ))
                     }
                     <Separator />
-                    <Button className='mt-6 w-full desktop:w-fit' onClick={() => window.location.href = "/"}>
+                    <Button className='mt-6 w-full desktop:w-fit' onClick={() => router.push("/")}>
                         <Square strokeWidth={20} style={{ height: 4, width: 4 }} />
                         Explore Features
                     </Button>
